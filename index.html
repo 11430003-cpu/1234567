@@ -246,55 +246,88 @@ footer { text-align: center; padding: 15px; }
 /* =====================================================
    練習功課：自己的動態商品卡（#cards 區塊）
    ===================================================== */
-#cards { background-color: #3b2a1e; color: #fff7ee; }
+#cards { background-color: #2a1c14; color: #fff7ee; }
 #cards h2 { border-bottom-color: #f4a259; }
 
-/* 03 文字：keyframes + animation 製作發光（用百分比控制由弱到強再回到弱） */
+/* ---------- 03 文字：keyframes + animation 製作發光 ----------
+   用百分比控制：0% 暗褐色、無光暈 → 50% 亮白色、四層橘色光暈、往上跳 → 100% 回到暗 */
 @keyframes glow {
   0%, 100% {
-    text-shadow: 0 0 2px rgba(255, 179, 71, .2);
+    color: #8a6a4a;
+    text-shadow: none;
+    transform: translateY(0) scale(1);
   }
   50% {
+    color: #fff6e0;
     text-shadow:
-      0 0 6px  rgba(255, 179, 71, .9),
-      0 0 18px rgba(255, 179, 71, .7),
-      0 0 34px rgba(255, 140, 40, .5);
+      0 0 8px  #ffd27a,
+      0 0 20px #ffb347,
+      0 0 40px #ff9a1f,
+      0 0 70px #ff7a00;
+    transform: translateY(-8px) scale(1.15);
   }
 }
 
-/* 04 節奏：標題每個字一個 span，共 6 個字，用 nth-child 設定不同 delay */
+/* 沒有位移的版本，給名稱與價格用 */
+@keyframes glowSoft {
+  0%, 100% {
+    color: #a98a68;
+    text-shadow: none;
+  }
+  50% {
+    color: #fff6e0;
+    text-shadow:
+      0 0 6px  #ffd27a,
+      0 0 16px #ffb347,
+      0 0 30px #ff9a1f;
+  }
+}
+
+/* 卡片邊框發光 */
+@keyframes cardGlow {
+  0%, 100% { box-shadow: 0 0 0 rgba(255, 179, 71, 0); }
+  50%      { box-shadow: 0 0 24px 4px rgba(255, 179, 71, .75); }
+}
+
+/* ---------- 04 節奏：標題 6 個字，各自一個 span，用 nth-child 設定不同 delay ---------- */
 .glow-title {
-  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  font-family: "Noto Serif TC", serif;
+  font-size: clamp(2.2rem, 8vw, 3.4rem);
   font-weight: 900;
-  letter-spacing: .1em;
+  letter-spacing: .12em;
   text-align: center;
-  color: #fff3dc;
-  margin: 8px 0 4px;
+  margin: 16px 0 6px;
 }
 .glow-title span {
-  display: inline-block;
-  animation: glow 2.4s ease-in-out infinite;
+  display: inline-block;               /* transform 需要 inline-block 才有效 */
+  animation: glow 1.8s ease-in-out infinite;
 }
 .glow-title span:nth-child(1) { animation-delay: 0s; }
-.glow-title span:nth-child(2) { animation-delay: .3s; }
-.glow-title span:nth-child(3) { animation-delay: .6s; }
-.glow-title span:nth-child(4) { animation-delay: .9s; }
-.glow-title span:nth-child(5) { animation-delay: 1.2s; }
-.glow-title span:nth-child(6) { animation-delay: 1.5s; }
+.glow-title span:nth-child(2) { animation-delay: .2s; }
+.glow-title span:nth-child(3) { animation-delay: .4s; }
+.glow-title span:nth-child(4) { animation-delay: .6s; }
+.glow-title span:nth-child(5) { animation-delay: .8s; }
+.glow-title span:nth-child(6) { animation-delay: 1s; }
 
-.cards-sub { text-align: center; color: #d9c2a8; margin-bottom: 24px; }
+.cards-sub { text-align: center; color: #d9c2a8; margin-bottom: 28px; }
 
 .pcards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
+  gap: 22px;
 }
 
 .pcard {
   background: #4a3427;
   border-radius: 12px;
   overflow: hidden;
+  animation: cardGlow 1.8s ease-in-out infinite;
 }
+
+/* 三張卡依序發光：0 → 0.6 → 1.2 秒 */
+.pcard:nth-child(1) { animation-delay: 0s; }
+.pcard:nth-child(2) { animation-delay: .6s; }
+.pcard:nth-child(3) { animation-delay: 1.2s; }
 
 /* 02 圖片：滑入放大 + 微旋轉。transition 寫在「原本狀態」，移入與移出都會平順 */
 .pcard .photo { overflow: hidden; }
@@ -309,21 +342,28 @@ footer { text-align: center; padding: 15px; }
 }
 
 .pinfo { padding: 14px 18px 20px; }
-.pname { font-size: 1.3rem; font-weight: 700; color: #fff7ee; margin: 0; border: 0; }
+
+.pname {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0;
+  border: 0;
+  animation: glowSoft 1.8s ease-in-out infinite;
+}
 .pdesc { margin: 4px 0 10px; color: #d9c2a8; font-size: .92rem; }
 
-/* 價格發光，三張卡的 delay 依序錯開 */
 .pprice {
   margin: 0;
   font-family: "Noto Serif TC", serif;
   font-weight: 700;
-  font-size: 1.15rem;
-  color: #ffb347;
-  animation: glow 2.4s ease-in-out infinite;
+  font-size: 1.2rem;
+  animation: glowSoft 1.8s ease-in-out infinite;
 }
-.pcard:nth-child(1) .pprice { animation-delay: 0s; }
-.pcard:nth-child(2) .pprice { animation-delay: .5s; }
-.pcard:nth-child(3) .pprice { animation-delay: 1s; }
+
+/* 名稱、價格的 delay 跟著各自的卡片錯開 */
+.pcard:nth-child(1) .pname, .pcard:nth-child(1) .pprice { animation-delay: 0s; }
+.pcard:nth-child(2) .pname, .pcard:nth-child(2) .pprice { animation-delay: .6s; }
+.pcard:nth-child(3) .pname, .pcard:nth-child(3) .pprice { animation-delay: 1.2s; }
 
 /* 使用者設定「減少動態」時，關閉這個區塊的動畫 */
 @media (prefers-reduced-motion: reduce) {
