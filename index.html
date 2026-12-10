@@ -9,15 +9,25 @@
 <!-- Bootstrap CSS CDN：放在自己的 <style> 前面，自訂樣式才能覆蓋 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 
+<!-- 動態商品卡 01 字體：Google Fonts（標題 Noto Serif TC 明體、內文 Noto Sans TC 黑體） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+
 <style>
 html { scroll-behavior: smooth; }
 
+/* 01 字體：內文用黑體，標題用明體，兩種字形明顯區分 */
 body {
   background-color: #fff7ee;
   color: #3b2a1e;
-  font-family: "Microsoft JhengHei", sans-serif;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   margin: 0;
   line-height: 1.8;
+}
+
+h1, h2, h3 {
+  font-family: "Noto Serif TC", "PMingLiU", serif;
 }
 
 header { background-color: #d9541e; color: white; text-align: center; padding: 30px; }
@@ -232,6 +242,93 @@ footer { text-align: center; padding: 15px; }
 .flip-front small { font-size: 1.1rem; margin-top: 8px; }
 .flip-back { background: #fff; border: 3px solid #f4a259; transform: rotateY(180deg); }
 .flip:hover .flip-front span { animation: wiggle .5s; }
+
+/* =====================================================
+   練習功課：自己的動態商品卡（#cards 區塊）
+   ===================================================== */
+#cards { background-color: #3b2a1e; color: #fff7ee; }
+#cards h2 { border-bottom-color: #f4a259; }
+
+/* 03 文字：keyframes + animation 製作發光（用百分比控制由弱到強再回到弱） */
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 2px rgba(255, 179, 71, .2);
+  }
+  50% {
+    text-shadow:
+      0 0 6px  rgba(255, 179, 71, .9),
+      0 0 18px rgba(255, 179, 71, .7),
+      0 0 34px rgba(255, 140, 40, .5);
+  }
+}
+
+/* 04 節奏：標題每個字一個 span，共 6 個字，用 nth-child 設定不同 delay */
+.glow-title {
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  font-weight: 900;
+  letter-spacing: .1em;
+  text-align: center;
+  color: #fff3dc;
+  margin: 8px 0 4px;
+}
+.glow-title span {
+  display: inline-block;
+  animation: glow 2.4s ease-in-out infinite;
+}
+.glow-title span:nth-child(1) { animation-delay: 0s; }
+.glow-title span:nth-child(2) { animation-delay: .3s; }
+.glow-title span:nth-child(3) { animation-delay: .6s; }
+.glow-title span:nth-child(4) { animation-delay: .9s; }
+.glow-title span:nth-child(5) { animation-delay: 1.2s; }
+.glow-title span:nth-child(6) { animation-delay: 1.5s; }
+
+.cards-sub { text-align: center; color: #d9c2a8; margin-bottom: 24px; }
+
+.pcards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.pcard {
+  background: #4a3427;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* 02 圖片：滑入放大 + 微旋轉。transition 寫在「原本狀態」，移入與移出都會平順 */
+.pcard .photo { overflow: hidden; }
+.pcard .photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .6s ease;
+}
+.pcard:hover .photo img {
+  transform: scale(1.12) rotate(2deg);
+}
+
+.pinfo { padding: 14px 18px 20px; }
+.pname { font-size: 1.3rem; font-weight: 700; color: #fff7ee; margin: 0; border: 0; }
+.pdesc { margin: 4px 0 10px; color: #d9c2a8; font-size: .92rem; }
+
+/* 價格發光，三張卡的 delay 依序錯開 */
+.pprice {
+  margin: 0;
+  font-family: "Noto Serif TC", serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #ffb347;
+  animation: glow 2.4s ease-in-out infinite;
+}
+.pcard:nth-child(1) .pprice { animation-delay: 0s; }
+.pcard:nth-child(2) .pprice { animation-delay: .5s; }
+.pcard:nth-child(3) .pprice { animation-delay: 1s; }
+
+/* 使用者設定「減少動態」時，關閉這個區塊的動畫 */
+@media (prefers-reduced-motion: reduce) {
+  #cards *, #cards *::before, #cards *::after { animation: none !important; transition: none !important; }
+}
 </style>
 </head>
 
@@ -250,6 +347,7 @@ footer { text-align: center; padding: 15px; }
     <li><a href="#video">美食影片</a></li>
     <li><a href="#fx">動畫</a></li>
     <li><a href="#flipzone">美食翻牌</a></li>
+    <li><a href="#cards">商品卡</a></li>
     <li><a href="#quiz">美食測驗</a></li>
     <li><a href="#check">美食判斷</a></li>
     <li><a href="#rank">美食指數</a></li>
@@ -379,6 +477,48 @@ footer { text-align: center; padding: 15px; }
     </div></div>
   </section>
 
+  <!-- ===== 練習功課：自己的動態商品卡 ===== -->
+  <section id="cards">
+    <h2>動態商品卡</h2>
+
+    <!-- 04 節奏：6 個字，各自一個 span -->
+    <p class="glow-title" aria-label="夜市人氣商品">
+      <span>夜</span><span>市</span><span>人</span><span>氣</span><span>商</span><span>品</span>
+    </p>
+    <p class="cards-sub">滑鼠移到卡片上，圖片會放大旋轉</p>
+
+    <div class="pcards">
+
+      <article class="pcard">
+        <div class="photo"><img src="./images/beef.jpg" width="300" height="200" alt="紅燒牛肉麵"></div>
+        <div class="pinfo">
+          <h3 class="pname">紅燒牛肉麵</h3>
+          <p class="pdesc">湯頭濃郁，牛肉軟嫩，一碗暖胃又暖心。</p>
+          <p class="pprice">NT$ 180</p>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="photo"><img src="./images/tea.jpg" width="300" height="200" alt="珍珠奶茶"></div>
+        <div class="pinfo">
+          <h3 class="pname">珍珠奶茶</h3>
+          <p class="pdesc">香濃奶茶加入Q彈粉圓，台灣經典手搖飲。</p>
+          <p class="pprice">NT$ 65</p>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="photo"><img src="./images/xlb.jpg" width="300" height="200" alt="小籠包"></div>
+        <div class="pinfo">
+          <h3 class="pname">小籠包</h3>
+          <p class="pdesc">薄皮包著肉餡與湯汁，一口爆汁。</p>
+          <p class="pprice">NT$ 120</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
   <section id="quiz">
     <h2>美食小測驗</h2>
     <p>共 4 題，每題答對得 25 分，每題只能作答一次。</p>
@@ -442,7 +582,7 @@ footer { text-align: center; padding: 15px; }
     <button type="button" id="resetFoods" class="btn btn-danger btn-sm">清空自己加入的美食</button>
   </section>
 
-  <!-- ===== 今日作業：JavaScript 判斷小程式（陣列 + Math + 多層 if...else） ===== -->
+  <!-- ===== JavaScript 判斷小程式（陣列 + Math + 多層 if...else） ===== -->
   <section id="rank">
     <h2>夜市美食好吃指數</h2>
     <p>請替每樣美食打分數（0～100），按下按鈕後會找出最高分、最低分、平均分，並判斷等級。</p>
@@ -626,7 +766,7 @@ footer { text-align: center; padding: 15px; }
   showList();
 
   /* =====================================================
-     今日作業：夜市美食好吃指數（陣列 + Math + 多層 if...else）
+     夜市美食好吃指數（陣列 + Math + 多層 if...else）
      ===================================================== */
   var foodNames = ["牛肉麵", "珍珠奶茶", "蚵仔煎", "小籠包", "臭豆腐"];   // 陣列：美食名稱
   var defaultScores = [92, 88, 75, 95, 58];                                 // 陣列：預設分數
