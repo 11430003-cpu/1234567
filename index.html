@@ -291,7 +291,8 @@ footer { text-align: center; padding: 15px; }
 }
 
 /* ---------- 04 節奏：標題 6 個字，各自一個 span，用 nth-child 設定不同 delay ----------
-   週期 3 秒，每個字間隔 0.45 秒 → 光從左到右像跑馬燈一樣跑過 6 個字 */
+   週期 3 秒，每個字間隔 0.45 秒 → 光從左到右像跑馬燈一樣跑過 6 個字
+   animation 最後的 backwards：等待 delay 的時候先套用第一格（暗色），不會一開始就亮一下 */
 .glow-title {
   font-family: "Noto Serif TC", serif;
   font-size: clamp(2.2rem, 8vw, 3.4rem);
@@ -302,7 +303,7 @@ footer { text-align: center; padding: 15px; }
 }
 .glow-title span {
   display: inline-block;               /* transform 需要 inline-block 才有效 */
-  animation: glow 3s ease-in-out infinite;
+  animation: glow 3s ease-in-out infinite backwards;
 }
 .glow-title span:nth-child(1) { animation-delay: 0s; }
 .glow-title span:nth-child(2) { animation-delay: .45s; }
@@ -323,7 +324,7 @@ footer { text-align: center; padding: 15px; }
   background: #4a3427;
   border-radius: 12px;
   overflow: hidden;
-  animation: cardGlow 3s ease-in-out infinite;
+  animation: cardGlow 3s ease-in-out infinite backwards;
 }
 
 /* 三張卡依序發光：間隔 1 秒（0 → 1 → 2 秒） */
@@ -350,7 +351,7 @@ footer { text-align: center; padding: 15px; }
   font-weight: 700;
   margin: 0;
   border: 0;
-  animation: glowSoft 3s ease-in-out infinite;
+  animation: glowSoft 3s ease-in-out infinite backwards;
 }
 .pdesc { margin: 4px 0 10px; color: #d9c2a8; font-size: .92rem; }
 
@@ -359,7 +360,7 @@ footer { text-align: center; padding: 15px; }
   font-family: "Noto Serif TC", serif;
   font-weight: 700;
   font-size: 1.2rem;
-  animation: glowSoft 3s ease-in-out infinite;
+  animation: glowSoft 3s ease-in-out infinite backwards;
 }
 
 /* 名稱、價格的 delay 跟著各自的卡片一起亮 */
